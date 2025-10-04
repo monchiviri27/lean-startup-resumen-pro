@@ -1,0 +1,19 @@
+---
+// src/components/mdx/Quote.astro
+interface Props {
+  author?: string;
+}
+
+const { author } = Astro.props;
+---
+
+<div class="border-l-4 border-blue-500 bg-blue-50 p-6 my-6 rounded-r-lg">
+  <blockquote class="text-lg italic text-gray-700 mb-2">
+    <slot />
+  </blockquote>
+  {author && (
+    <cite class="text-sm text-blue-600 font-semibold not-italic">
+      — {author}
+    </cite>
+  )}
+</div>

@@ -1,0 +1,31 @@
+---
+// src/components/mdx/CaseStudy.astro
+interface Props {
+  title: string;
+  type?: 'success' | 'warning' | 'info' | 'critical';
+}
+
+const { title, type = 'info' } = Astro.props;
+
+const typeStyles = {
+  success: 'border-green-500 bg-green-50',
+  warning: 'border-yellow-500 bg-yellow-50', 
+  info: 'border-blue-500 bg-blue-50',
+  critical: 'border-red-500 bg-red-50'
+};
+---
+
+<div class={`border-l-4 ${typeStyles[type]} p-6 my-6 rounded-r-lg`}>
+  <h4 class="font-bold text-lg mb-3 flex items-center">
+    <span class="mr-2">
+      {type === 'success' && '✅'}
+      {type === 'warning' && '⚠️'} 
+      {type === 'info' && '📚'}
+      {type === 'critical' && '🚨'}
+    </span>
+    {title}
+  </h4>
+  <div class="prose prose-sm max-w-none">
+    <slot />
+  </div>
+</div>

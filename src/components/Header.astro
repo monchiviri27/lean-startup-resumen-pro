@@ -1,0 +1,172 @@
+---
+// src/components/Header.astro
+---
+
+<header class="bg-white shadow-sm border-b border-gray-200 sticky top-0 z-50">
+  <div class="container mx-auto px-4 py-3">
+    <div class="flex items-center justify-between">
+      {/* Logo y título */}
+      <div class="flex items-center space-x-3">
+        <div class="bg-gradient-to-br from-blue-600 to-blue-700 text-white p-2 rounded-lg shadow-sm">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+          </svg>
+        </div>
+        <div class="hidden sm:block">
+          <h1 class="text-lg font-bold text-gray-900 leading-tight">El Método Lean Startup</h1>
+          <p class="text-xs text-gray-600">Eric Ries - Resumen Profesional</p>
+        </div>
+      </div>
+      
+      {/* Desktop Navigation */}
+      <nav class="hidden md:flex items-center space-x-8">
+        <a 
+          href="/" 
+          class="text-gray-700 hover:text-blue-600 font-medium transition-colors duration-200 relative py-1"
+        >
+          Inicio
+        </a>
+        <a 
+          href="/capitulos" 
+          class="text-gray-700 hover:text-blue-600 font-medium transition-colors duration-200 relative py-1"
+        >
+          Capítulos
+        </a>
+      </nav>
+
+      {/* Mobile menu button and dropdown */}
+      <div class="md:hidden relative">
+        <button 
+          id="mobile-menu-button"
+          class="p-2 rounded-lg hover:bg-gray-100 transition-colors duration-200"
+          aria-label="Abrir menú"
+        >
+          <svg class="w-6 h-6 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+
+        {/* Mobile dropdown menu */}
+        <div 
+          id="mobile-menu"
+          class="absolute top-full right-0 mt-2 w-48 bg-white rounded-xl shadow-lg border border-gray-200 py-2 hidden transition-all duration-300 opacity-0 transform -translate-y-2"
+        >
+          <a 
+            href="/" 
+            class="block px-4 py-3 text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors duration-200 border-b border-gray-100"
+          >
+            <div class="flex items-center space-x-3">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
+              </svg>
+              <span>Inicio</span>
+            </div>
+          </a>
+          <a 
+            href="/capitulos" 
+            class="block px-4 py-3 text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors duration-200 border-b border-gray-100"
+          >
+            <div class="flex items-center space-x-3">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+              </svg>
+              <span>Capítulos</span>
+            </div>
+          </a>
+          <a 
+            href="/glosario" 
+            class="block px-4 py-3 text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors duration-200"
+          >
+            <div class="flex items-center space-x-3">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+              </svg>
+              <span>Glosario</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<script>
+// Script para el menú móvil
+document.addEventListener('DOMContentLoaded', function() {
+  const menuButton = document.getElementById('mobile-menu-button');
+  const mobileMenu = document.getElementById('mobile-menu');
+  
+  if (menuButton && mobileMenu) {
+    menuButton.addEventListener('click', function() {
+      const isHidden = mobileMenu.classList.contains('hidden');
+      
+      if (isHidden) {
+        mobileMenu.classList.remove('hidden', 'opacity-0', '-translate-y-2');
+        mobileMenu.classList.add('opacity-100', 'translate-y-0');
+      } else {
+        mobileMenu.classList.add('opacity-0', '-translate-y-2');
+        mobileMenu.classList.remove('opacity-100', 'translate-y-0');
+        setTimeout(() => {
+          mobileMenu.classList.add('hidden');
+        }, 300);
+      }
+    });
+
+    // Cerrar menú al hacer clic fuera
+    document.addEventListener('click', function(event) {
+      if (!menuButton.contains(event.target) && !mobileMenu.contains(event.target)) {
+        mobileMenu.classList.add('opacity-0', '-translate-y-2');
+        mobileMenu.classList.remove('opacity-100', 'translate-y-0');
+        setTimeout(() => {
+          mobileMenu.classList.add('hidden');
+        }, 300);
+      }
+    });
+  }
+});
+</script>
+
+<style>
+/* Estilos para el enlace activo */
+a[href].router-link-active {
+  color: #2563eb;
+}
+
+a[href].router-link-active::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #3b82f6, #2563eb);
+  border-radius: 2px;
+}
+
+/* Mejoras de accesibilidad */
+@media (max-width: 768px) {
+  #mobile-menu {
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  }
+}
+
+/* Mejoras de hover para desktop */
+@media (min-width: 768px) {
+  nav a:hover::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #3b82f6, #2563eb);
+    border-radius: 2px;
+    transform: scaleX(0.8);
+    transition: transform 0.2s ease;
+  }
+  
+  nav a:hover::after {
+    transform: scaleX(1);
+  }
+}
+</style>

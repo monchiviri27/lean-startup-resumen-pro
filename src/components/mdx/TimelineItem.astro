@@ -1,0 +1,28 @@
+---
+// src/components/mdx/TimelineItem.astro
+interface Props {
+  title: string;
+  subtitle?: string;
+  type?: 'default' | 'success' | 'warning' | 'critical';
+}
+
+const { title, subtitle, type = 'default' } = Astro.props;
+
+const typeStyles = {
+  default: 'bg-blue-500',
+  success: 'bg-green-500',
+  warning: 'bg-yellow-500',
+  critical: 'bg-red-500'
+};
+---
+
+<div class="relative">
+  <div class={`absolute -left-11 top-2 w-3 h-3 rounded-full ${typeStyles[type]} border-2 border-white`}></div>
+  <div class="bg-white p-4 rounded-lg shadow-sm border">
+    <h5 class="font-semibold text-gray-900 mb-1">{title}</h5>
+    {subtitle && <p class="text-sm text-gray-600 mb-3">{subtitle}</p>}
+    <div class="prose prose-sm max-w-none text-gray-700">
+      <slot />
+    </div>
+  </div>
+</div>
